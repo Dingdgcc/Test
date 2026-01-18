@@ -1,6 +1,3 @@
-# Практика: Повторение
-#   Пусть игра продолжается только с чётными числами. Напиши функцию, которая будет отсеивать
-#   нечётные числа из игры. Закоммить свои изменения и загрузи их в GitHub.
 import random
 
 points = {
@@ -12,5 +9,28 @@ points = {
 def is_odd(number: int):
     if number % 2 == 0:
         return False
+    else:
+        return True
+
+
 while True:
-    a=random.randint(10,110)
+    a = random.randint(10, 110)
+    if is_odd(a):
+        continue
+    b = random.randint(10, 120)
+    if is_odd(b):
+        continue
+    op = random.choice(("+", "-"))
+    if op == "+":
+        ans = a + b
+        user = input(f"{a} + {b} = ")
+    else:
+        ans = a - b
+        user = input(f"{a} - {b} = ")
+    if user == str(ans):
+        print("Верно!")
+        points["player"] += 1
+    else:
+        print("Ты ошибся. Попробуй ещё разочек.")
+        points["comp"] += 1
+    print(f'Счёт: {points["player"]}:{points["comp"]}')
